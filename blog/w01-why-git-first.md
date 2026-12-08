@@ -91,7 +91,7 @@ uv run python -c "import requests; print(requests.__version__)"
 
 **做什么**：`uv init` 生成 `pyproject.toml`、`.python-version`；`--no-package` 表示不做成要发布的 Python 包；`uv add requests` 装包并生成 `uv.lock`；最后一条在项目虚拟环境里启动 Python 验证。
 
-**真实结果**：`uv add` 时输出 `resolved 6 packages`、`installed 5 packages`，装了 certifi 2026.11.20、charset-normalizer 3.4.3、idna 3.21、requests 2.34.2、urllib3 2.8.0。**为什么只 add 一个却装了五个**：requests 自己依赖另外四个——这就是依赖树。最后一条输出 `2.34.2`，证明环境真的能用。
+**真实结果**：`uv add` 时输出 `resolved 6 packages`、`installed 5 packages`，装了 certifi 2026.11.20、charset-normalizer 3.5.3、idna 3.21、requests 2.34.2、urllib3 2.8.0。**为什么只 add 一个却装了五个**：requests 自己依赖另外四个——这就是依赖树。最后一条输出 `2.34.2`，证明环境真的能用。
 
 这里有个 warning：`Failed to hardlink files; falling back to full copy`。**根因**：uv 默认用硬链接把包从缓存复制进 `.venv`，但硬链接不能跨文件系统——我的缓存在 C 盘、虚拟环境在 D 盘，于是回退成完整复制。这是警告不是错误，包照样装好了；消除方法是 `export UV_LINK_MODE=copy`。
 

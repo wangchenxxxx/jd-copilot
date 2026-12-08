@@ -159,6 +159,20 @@ curl -I https://example.com/this-page-does-not-exist-xyz
 
 `404` 属于 4xx——服务器好好回了一句"这页不存在"，它没坏。排错口诀：**看到 4xx 先检查自己的请求，看到 5xx 才去看服务端日志**。这个数字后面调大模型 API、查接口错误会一直用到。
 
+但网页不等于 API。验收清单要求"调通一个公开 API"，所以我又打了一次 GitHub 的公开 REST 接口：
+
+```bash
+curl -sS -o /dev/null --max-time 15 -w '正常:%{http_code} %{content_type}\n' \
+  https://api.github.com/repos/octocat/Hello-World
+curl -sS -o /dev/null --max-time 15 -w '错误:%{http_code} %{content_type}\n' \
+  https://api.github.com/this-endpoint-does-not-exist-xyz
+curl -sS -I --max-time 15 https://api.github.com/repos/octocat/Hello-World | head -8
+```
+
+**做什么**：`-o /dev/null` 丢掉长长的 JSON 响应体，只留下 `-w` 模板里的状态码和内容类型；`-I` 只取响应头。**真实结果**：正常端点 `200 application/json; charset=utf-8`（0.32s），错误端点 `404 application/json; charset=utf-8`，响应体是 `{"message": "Not Found", ...}`；响应头里有 `ETag: W/"c443..."`、`Cache-Control: public, max-age=60`、`Vary`——这些是 API 的典型特征，静态网页没有。
+
+**为什么这一步不能省**：调网页只能证明"网络通"，调 API 才能证明"我能读懂结构化返回、能区分业务错误和 HTTP 错误"。后面接大模型 SDK 时，拿到的就是这种 JSON + 状态码组合。
+
 ---
 
 ## 模块六：Linux 排错四件套

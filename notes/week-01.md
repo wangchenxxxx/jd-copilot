@@ -5,7 +5,7 @@
 完成 W1：环境闭环、Git 三棵树、HTTP 与排错基础；锁定目标岗位。
 
 ## 实验结果
-详见 [EXPERIMENTS.md](../EXPERIMENTS.md)：两组对照——虚拟环境隔离（项目 A 2.34.2 / 项目 B 2.28.0）、HTTP 状态码（200 与 404，404 属 4xx 请求方错误）。
+详见 [EXPERIMENTS.md](../EXPERIMENTS.md)：三组对照——虚拟环境隔离（项目 A 2.34.2 / 项目 B 2.28.0）、HTTP 状态码（200 与 404，404 属 4xx 请求方错误）、公开 API 调用（GitHub API 返回 200 / 404，响应类型 application/json）。
 
 ## 卡点与解决
 1. PATH 里两个 uv 冲突（winget 0.13.13 与 .local/bin 0.11.29）：`which -a uv` 查优先级，卸载 winget 版统一到 0.11.29。

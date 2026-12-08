@@ -27,7 +27,7 @@ uv run python -c "import requests; print(requests.__version__)"   # 输出 2.34.
 - Git：init → 三棵树（工作区/暂存区/提交）→ 一次 reset 回滚演练 → push 到远端
 - 环境：uv 0.11.29 + Python 3.12.13；requests 2.34.2；uv.lock 锁定精确版本
 - 依赖隔离：项目 A 装 2.34.2 / 项目 B 装 2.28.0，同库两版本互不干扰
-- HTTP：curl 打出 200 与 404，能按 2xx / 4xx / 5xx 归类责任方
+- HTTP：curl 调通 GitHub 公开 API（正常端点 200 / 不存在端点 404，响应为 JSON），能按 2xx / 4xx / 5xx 归类责任方
 - Linux 排错：200 行模拟日志，grep / tail / ps -W / 管道统计；tail -f 双终端追踪
 - 文档：EXPERIMENTS.md（对照实验表）、notes/week-01.md（目标 / 卡点 / 下周计划）
 
